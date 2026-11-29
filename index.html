@@ -241,16 +241,41 @@
     }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 760px) {
-      nav { justify-content: center; }
-      .products-grid, .service-grid { grid-template-columns: 1fr; }
-      .hero { padding: 45px 0 60px; }
-      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 36px; }
-      .hero-art { min-height: 260px; }
-      section { padding: 64px 0; }
-      .contact-card { padding: 28px 20px; }
-      .footer-content { justify-content: center; text-align: center; }
-    }
+   @media (max-width: 760px) {
+  nav {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 0 8px;
+  }
+
+  .logo {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+  }
+
+  .nav-links a {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+
+  .products-grid, .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero { padding: 45px 0 60px; }
+  .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-art { min-height: 260px; }
+  section { padding: 64px 0; }
+  .contact-card { padding: 28px 20px; }
+  .footer-content { justify-content: center; text-align: center; }
+   }
     @media (max-width: 380px) {
       .logo { font-size: 22px; }
       h1 { font-size: 36px; }
