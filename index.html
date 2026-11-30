@@ -86,13 +86,21 @@
       background: radial-gradient(ellipse at 85% 20%, rgba(59, 130, 246, 0.16), transparent 45%), var(--bg);
     }
     .eyebrow {
-      display: inline-block; margin-bottom: 18px;
-      padding: 6px 14px; border-radius: 30px;
-      font-size: 13px; font-weight: 600; letter-spacing: .02em;
-      color: var(--accent-hi);
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.25);
-    }
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #22d3ee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {      /* small accent line */
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #22d3ee;
+}
 
     /* Products */
     .products-container { margin-bottom: 64px; }
@@ -355,7 +363,7 @@
 <section class="products-section" id="products">
     <div class="products-container">
 
-        <span class="eyebrow">Our products</span>
+        <span class="eyebrow">OUR PRODUCTS</span>
 
         <div class="products-grid">
 
