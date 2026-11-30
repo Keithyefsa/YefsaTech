@@ -280,6 +280,24 @@
       .logo { font-size: 22px; }
       h1 { font-size: 36px; }
     }
+    
+/* Products background */
+.products-section {
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(11, 18, 32, 0.78),
+            rgba(11, 18, 32, 0.88)
+        ),
+        url('assets/products-bg.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+    padding: 40px 20px;
+}
+
   </style>
 </head>
 
@@ -302,7 +320,9 @@
 
   <main>
     <!-- HERO -->
-    <section class="hero" id="home">
+<section class="products-section">
+
+   <section class="hero" id="home">
       <div class="container">
 
         <div class="products-container">
@@ -328,7 +348,7 @@
 
           <div class="powered-by">POWERED BY YEFSATECH</div>
         </div>
-
+    </section>
         <div class="hero-grid">
           <div>
             <span class="eyebrow">Explore YefsaTech</span>
