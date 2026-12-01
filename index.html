@@ -202,6 +202,38 @@
     .service-card p { color: var(--muted); font-size: 15px; }
 
     /* About */
+.team-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px;
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.team-member img {
+    width: 100%;
+    max-width: 450px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.team-member h3 {
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.team-member p {
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
     .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
     .about-visual {
       padding: 30px; min-height: 300px;
@@ -345,7 +377,7 @@
   <header>
     <div class="navbar">
       <nav>
-        <a href="#home" class="logo">YEFSA<span>TECH</span></a>
+        <a href="#home" class="logo"><span>YEFSATECH</span></a>
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#services">Services</a></li>
@@ -473,14 +505,23 @@
       <div class="container about-grid">
         <div class="about-visual">
           <span class="eyebrow">OUR TEAM</span>
-          <img src="assets/Keithyefsa-resume.jpg" alt="YefsaTech founder">
-       <h3 class="team-name">Keith Yefusa Wanasolo</h3>
-<p class="team-role">Graphics Designer</p>
-          <div>
-<img src="assets/vortex.png" alt="Vortex">
-<h3 class="team-name">Chuka Musa</h3>
-<p class="team-role">Software Engineer</p> </div>
-      </div>
+       <div class="team-container">
+
+    <!-- Keith's profile -->
+    <div class="team-member">
+        <img src="assets/Keithyefsa-resume.jpg" alt="Keith">
+        <h3>Keith Yefusa Wanasolo</h3>
+        <p>Graphics Designer</p>
+    </div>
+
+    <!-- Chuka's profile -->
+    <div class="team-member">
+        <img src="assets/vortex.png" alt="Chuka">
+        <h3>Chuka Musa</h3>
+        <p>Software Engineer</p>
+    </div>
+
+</div>   
         <div class="about-copy">
           <span class="eyebrow">ABOUT US</span>
           <h2>Making Technology Work <span>For You.</span></h2>
