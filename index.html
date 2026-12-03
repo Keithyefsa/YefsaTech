@@ -218,14 +218,50 @@
     /* PRODUCTS */
 
     .products-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       width: 100%;
       padding: 55px 0 65px;
-      background:
+      background: #0b1220;
+    }
+
+    /* Fading background slideshow for the products section */
+    .products-section::before,
+    .products-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
         linear-gradient(rgba(11,18,32,.20), rgba(11,18,32,.30)),
-        url('assets/products-bg.jpg');
+        var(--products-slide-a, url('assets/products-bg.jpg'));
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .products-section::after {
+      background-image:
+        linear-gradient(rgba(11,18,32,.20), rgba(11,18,32,.30)),
+        var(--products-slide-b, url('assets/products-bg.jpg'));
+      opacity: 0;
+    }
+
+    .products-section.show-next::before {
+      opacity: 0;
+    }
+
+    .products-section.show-next::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .products-section::before,
+      .products-section::after {
+        transition: none;
+      }
     }
 
     .products-container {
@@ -1092,6 +1128,67 @@
       blocks.forEach(function (el) {
         io.observe(el);
       });
+    })();
+  </script>
+
+
+  <script>
+    // Products background slideshow. Add the image files listed below to /assets.
+    (function () {
+      const section = document.querySelector('.products-section');
+      if (!section) return;
+
+      const imageFiles = [
+        'assets/products-bg.jpg',
+        'assets/products-bg-2.jpg',
+        'assets/products-bg-3.jpg',
+        'assets/products-bg-4.jpg'
+      ];
+
+      // Only use images that actually exist, so missing files are safely skipped.
+      const loadedImages = [];
+      let checked = 0;
+
+      imageFiles.forEach((src) => {
+        const image = new Image();
+        image.onload = () => {
+          loadedImages.push(src);
+          finishCheck();
+        };
+        image.onerror = finishCheck;
+        image.src = src;
+      });
+
+      function finishCheck() {
+        checked += 1;
+        if (checked !== imageFiles.length || loadedImages.length < 2) return;
+        startSlideshow();
+      }
+
+      function startSlideshow() {
+        let currentIndex = 0;
+        let busy = false;
+        section.style.setProperty('--products-slide-a', `url("${loadedImages[0]}")`);
+        section.style.setProperty('--products-slide-b', `url("${loadedImages[1]}")`);
+
+        // Change the background every 3 seconds, with a gentle crossfade.
+        window.setInterval(() => {
+          if (busy) return;
+          busy = true;
+          const nextIndex = (currentIndex + 1) % loadedImages.length;
+          section.style.setProperty('--products-slide-b', `url("${loadedImages[nextIndex]}")`);
+          section.classList.add('show-next');
+
+          window.setTimeout(() => {
+            section.style.setProperty('--products-slide-a', `url("${loadedImages[nextIndex]}")`);
+            section.classList.remove('show-next');
+            currentIndex = nextIndex;
+            const followingIndex = (currentIndex + 1) % loadedImages.length;
+            section.style.setProperty('--products-slide-b', `url("${loadedImages[followingIndex]}")`);
+            busy = false;
+          }, 1050);
+        }, 3000);
+      }
     })();
   </script>
 
