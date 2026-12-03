@@ -239,7 +239,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      transition: opacity 1s ease-in-out;
+      transition: opacity 1.6s ease-in-out;
     }
 
     .products-section::after {
@@ -1133,7 +1133,7 @@
 
 
   <script>
-    // Products background slideshow. Add the image files listed below to /assets.
+    // Smooth products background slideshow.
     (function () {
       const section = document.querySelector('.products-section');
       if (!section) return;
@@ -1145,50 +1145,53 @@
         'assets/products-bg-4.jpg'
       ];
 
-      // Only use images that actually exist, so missing files are safely skipped.
-      const loadedImages = [];
-      let checked = 0;
-
-      imageFiles.forEach((src) => {
+      // Preload images in their listed order before starting the slideshow.
+      Promise.all(imageFiles.map((src) => new Promise((resolve) => {
         const image = new Image();
-        image.onload = () => {
-          loadedImages.push(src);
-          finishCheck();
-        };
-        image.onerror = finishCheck;
+        image.onload = () => resolve(src);
+        image.onerror = () => resolve(null);
         image.src = src;
-      });
+      }))).then((results) => {
+        const loadedImages = results.filter(Boolean);
+        if (loadedImages.length < 2) return;
 
-      function finishCheck() {
-        checked += 1;
-        if (checked !== imageFiles.length || loadedImages.length < 2) return;
-        startSlideshow();
-      }
-
-      function startSlideshow() {
         let currentIndex = 0;
-        let busy = false;
+        let transitioning = false;
         section.style.setProperty('--products-slide-a', `url("${loadedImages[0]}")`);
         section.style.setProperty('--products-slide-b', `url("${loadedImages[1]}")`);
 
-        // Change the background every 3 seconds, with a gentle crossfade.
-        window.setInterval(() => {
-          if (busy) return;
-          busy = true;
+        function showNextImage() {
+          if (transitioning) return;
+          transitioning = true;
+
           const nextIndex = (currentIndex + 1) % loadedImages.length;
           section.style.setProperty('--products-slide-b', `url("${loadedImages[nextIndex]}")`);
-          section.classList.add('show-next');
 
-          window.setTimeout(() => {
+          // Start the fade on the next paint, so the browser has the new image ready.
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => section.classList.add('show-next'));
+          });
+
+          function finishFade(event) {
+            if (event.target !== section || event.propertyName !== 'opacity' || event.pseudoElement !== '::after') return;
+            section.removeEventListener('transitionend', finishFade);
+
+            // The incoming image is now fully visible. Update the hidden layer,
+            // then reset the fade without changing what visitors see.
             section.style.setProperty('--products-slide-a', `url("${loadedImages[nextIndex]}")`);
             section.classList.remove('show-next');
             currentIndex = nextIndex;
             const followingIndex = (currentIndex + 1) % loadedImages.length;
             section.style.setProperty('--products-slide-b', `url("${loadedImages[followingIndex]}")`);
-            busy = false;
-          }, 1060);
-        }, 7000);
-      }
+            transitioning = false;
+          }
+
+          section.addEventListener('transitionend', finishFade);
+        }
+
+        // Keep each background on screen for 6 seconds before fading to the next.
+        window.setInterval(showNextImage, 6000);
+      });
     })();
   </script>
 
