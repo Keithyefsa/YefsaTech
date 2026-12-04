@@ -270,26 +270,119 @@
       margin: auto;
     }
 
+    /* Scrollable project showcase */
     .products-grid {
-      max-width: 780px;
-      margin-top: 4px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      align-items: stretch;
       gap: 18px;
+      width: 100%;
+      max-width: 100%;
+      margin-top: 18px;
+      padding: 12px 9% 24px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 9%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+
+    .products-grid::-webkit-scrollbar {
+      display: none;
     }
 
     .product-card {
+      position: relative;
       display: flex;
+      flex: 0 0 min(78vw, 370px);
       flex-direction: column;
       justify-content: space-between;
-      min-height: 160px;
-      padding: 24px 26px;
-      background: rgba(17, 35, 60, 0.88);
-      border: 1px solid rgba(100,150,220,.3);
-      border-radius: 20px;
-      backdrop-filter: blur(5px);
-      box-shadow: var(--shadow);
-      transition: transform .25s, border-color .25s, background .25s;
+      min-height: 340px;
+      padding: 28px;
+      scroll-snap-align: center;
+      background:
+        linear-gradient(155deg, rgba(22, 48, 82, .96), rgba(10, 20, 39, .96));
+      border: 1px solid rgba(100,150,220,.38);
+      border-radius: 24px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .38);
+      transition: transform .3s ease, border-color .3s ease, background .3s ease;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -70px;
+      top: -75px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, .16);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .product-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .product-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, .18);
+      border: 1px solid rgba(96, 165, 250, .38);
+      color: #dbeafe;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .product-number {
+      color: rgba(219, 234, 254, .65);
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .product-card-faridi:hover {
+      border-color: #f59e0b;
+    }
+
+    .product-card-faridi::before {
+      background: rgba(245, 158, 11, .16);
+    }
+
+    .product-card-faridi .product-open {
+      background: rgba(245, 158, 11, .15);
+      border-color: rgba(245, 158, 11, .4);
+      color: #fde68a;
+    }
+
+    .products-hint {
+      margin: 0 9%;
+      color: rgba(226, 232, 240, .8);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .products-hint i {
+      color: var(--cyan);
     }
 
     .product-card:hover {
@@ -744,9 +837,26 @@
         font-size: 13px;
       }
 
-      .products-grid,
       .service-grid {
         grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        gap: 14px;
+        padding-left: 7%;
+        padding-right: 7%;
+        scroll-padding-inline: 7%;
+      }
+
+      .product-card {
+        flex-basis: 82vw;
+        min-height: 320px;
+        padding: 24px;
+      }
+
+      .products-hint {
+        margin-left: 7%;
+        margin-right: 7%;
       }
 
       .hero {
@@ -837,18 +947,22 @@
     <!-- PRODUCTS -->
     <section class="products-section" id="products">
       <div class="products-container">
-        <span class="eyebrow">OUR PRODUCTS</span>
+        <span class="eyebrow">PROJECTS BUILT BY YEFSATECH</span>
 
-        <div class="products-grid">
+        <div class="products-grid" aria-label="YefsaTech projects. Swipe horizontally to explore">
           <a href="https://keithyefsa.github.io/yefsa-ai-frontend/"
              class="product-card product-card-ai"
              target="_blank" rel="noopener noreferrer">
             <div>
               <div class="product-icon">💬</div>
               <div class="product-title">Yefsa AI</div>
+              <div class="product-subtitle">
+                Your AI conversation and business assistant.
+              </div>
             </div>
-            <div class="product-subtitle">
-              Conversation / Business Assistant
+            <div class="product-card-bottom">
+              <span class="product-number">PROJECT 01</span>
+              <span class="product-open">Open project <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
           </a>
 
@@ -858,12 +972,33 @@
             <div>
               <div class="product-icon">💼</div>
               <div class="product-title">BMY</div>
+              <div class="product-subtitle">
+                Business Management by Yefsa.
+              </div>
             </div>
-            <div class="product-subtitle">
-              Business Management by Yefsa
+            <div class="product-card-bottom">
+              <span class="product-number">PROJECT 02</span>
+              <span class="product-open">Open project <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+          </a>
+
+          <a href="https://keithyefsa.github.io/faridi-sky-reporting/"
+             class="product-card product-card-faridi"
+             target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="product-icon">📝</div>
+              <div class="product-title">Faridi Sky Energy</div>
+              <div class="product-subtitle">
+                Staff Reporting Forms and System Update Portal.
+              </div>
+            </div>
+            <div class="product-card-bottom">
+              <span class="product-number">PROJECT 03</span>
+              <span class="product-open">Open project <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
           </a>
         </div>
+        <p class="products-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe or scroll to explore our projects</p>
       </div>
     </section>
 
