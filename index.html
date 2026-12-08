@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1220">
 
+  <!-- INSTALLABLE APP -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YefsaTech">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   <title>YefsaTech | Technology Made Simple</title>
   <meta name="description" content="YefsaTech provides modern websites, IT support, digital solutions and creative technology services.">
 
@@ -28,7 +38,7 @@
   <meta name="twitter:image" content="https://www.yefsatech.online/assets/desktop.jpg">
 
   <!-- FONTS -->
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Sora:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- FONT AWESOME -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -129,6 +139,29 @@
       color: var(--cyan);
       text-shadow: 0 0 12px rgba(32, 211, 238, 0.5);
     }
+
+    /* BRAND: app icon + YefsaTech wordmark (matches the Yefsa AI header) */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.25);
+    }
+
+    footer .brand { font-size: 18px; }
+    footer .brand img { width: 28px; height: 28px; border-radius: 8px; }
 
     .nav-links {
       display: flex;
@@ -930,7 +963,7 @@
   <header>
     <div class="container">
       <nav>
-        <a href="#home" class="logo"><span>YefsaTech</span></a>
+        <a href="#home" class="brand" aria-label="YefsaTech home"><img src="/assets/icons/brand-64.png" alt="" width="38" height="38"><span>YefsaTech</span></a>
 
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
@@ -950,9 +983,8 @@
         <span class="eyebrow">PROJECTS BUILT BY YEFSATECH</span>
 
         <div class="products-grid" aria-label="YefsaTech projects. Swipe horizontally to explore">
-          <a href="https://keithyefsa.github.io/yefsa-ai-frontend/"
-             class="product-card product-card-ai"
-             target="_blank" rel="noopener noreferrer">
+          <a href="/ai/"
+             class="product-card product-card-ai">
             <div>
               <div class="product-icon">💬</div>
               <div class="product-title">Yefsa AI</div>
@@ -1227,7 +1259,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="container footer-content">
-      <a href="#home" class="logo">Yefsa<span>Tech</span></a>
+      <a href="#home" class="brand" aria-label="YefsaTech home"><img src="/assets/icons/brand-64.png" alt="" width="28" height="28"><span>YefsaTech</span></a>
 
       <p>
         © <span id="year"></span> YefsaTech. All rights reserved.
@@ -1345,6 +1377,14 @@
         window.setInterval(showNextImage, 6000);
       });
     })();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function () {});
+      });
+    }
   </script>
 
 </body>
