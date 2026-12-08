@@ -1,0 +1,663 @@
+/* ==========================================
+   YEFSATECH · YEFSA AI
+   Palette taken from the YefsaTech logo (navy, electric blue, cyan)
+   and the Mbale clock tower (tower red, used sparingly).
+========================================== */
+
+* { box-sizing: border-box; }
+
+:root {
+    color-scheme: dark;
+
+    --night: #050A1A;
+    --navy: #0A1634;
+    --panel: #0D1A3A;
+    --panel-2: #132349;
+    --line: rgba(130, 170, 255, 0.16);
+    --line-strong: rgba(130, 170, 255, 0.30);
+
+    --blue: #1F6BFF;
+    --cyan: #2CC8F5;
+    --tower-red: #D8262C;
+
+    --ink: #F3F6FF;
+    --muted: #9AA9C7;
+
+    --font-head: "Sora", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    --veil: 0;   /* extra darkness over the tower photo (raised on the chat screen) */
+}
+
+html { font-size: 16px; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--night);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+[hidden] { display: none !important; }
+
+/* ==========================================
+   BACKGROUND: Mbale clock tower at night
+========================================== */
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--night);
+}
+
+/* the photo fills the right side and dissolves into the navy on its left edge */
+.backdrop::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 64%;
+    background: url("yefsatech-tower.jpg") no-repeat center 40% / cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+}
+
+.backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, var(--night) 0%, rgba(5, 10, 26, 0.7) 40%, rgba(5, 10, 26, 0.15) 75%, rgba(5, 10, 26, 0.4) 100%),
+        linear-gradient(180deg, rgba(5, 10, 26, 0.55) 0%, rgba(5, 10, 26, 0) 30%, rgba(5, 10, 26, 0.85) 100%),
+        rgba(5, 10, 26, var(--veil));
+    transition: background 0.3s ease;
+}
+
+body:has(#chatScreen:not([hidden])) { --veil: 0.55; }
+
+@media (max-width: 760px) {
+    .backdrop::before {
+        width: 100%;
+        background-position: center top;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    .backdrop::after {
+        background:
+            linear-gradient(180deg, rgba(5, 10, 26, 0.45) 0%, rgba(5, 10, 26, 0.78) 45%, var(--night) 100%),
+            rgba(5, 10, 26, var(--veil));
+    }
+    body:has(#chatScreen:not([hidden])) { --veil: 0.45; }
+}
+
+/* ==========================================
+   HOME
+========================================== */
+
+#homeScreen {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 72px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.account-top {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    right: 22px;
+    z-index: 5;
+}
+
+.welcome-section { max-width: 520px; }
+
+.brand-logo {
+    display: block;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 26px;
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px var(--line-strong), 0 14px 40px rgba(31, 107, 255, 0.28);
+}
+
+#welcomeGreeting {
+    margin: 0 0 12px;
+    font-family: var(--font-head);
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.welcome-sub {
+    margin: 0 0 32px;
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.home-features {
+    width: 100%;
+    max-width: 340px;
+    display: grid;
+    gap: 14px;
+}
+
+#openYefsaAiBtn {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-areas: "icon title" "icon text";
+    column-gap: 14px;
+    align-items: center;
+    width: 100%;
+    padding: 16px 18px 16px 22px;
+    text-align: left;
+    color: var(--ink);
+    background: rgba(13, 26, 58, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+/* the one red element: a tower-red edge on the main action */
+#openYefsaAiBtn::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--tower-red);
+}
+
+#openYefsaAiBtn:hover {
+    background: rgba(19, 35, 73, 0.9);
+    border-color: var(--cyan);
+}
+
+.feature-icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--cyan);
+    background: rgba(44, 200, 245, 0.12);
+    border: 1px solid rgba(44, 200, 245, 0.28);
+}
+
+#openYefsaAiBtn strong {
+    grid-area: title;
+    align-self: end;
+    font-family: var(--font-head);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#openYefsaAiBtn .feature-text {
+    grid-area: text;
+    align-self: start;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 400;
+}
+
+.home-footer {
+    margin-top: 48px;
+    color: var(--muted);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--panel-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+
+button:hover { background: #1A2F5E; border-color: rgba(130, 170, 255, 0.45); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+.primary,
+#sendBtn {
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue), #1559D6);
+    border-color: transparent;
+}
+.primary:hover,
+#sendBtn:hover {
+    background: linear-gradient(135deg, #3A7EFF, var(--blue));
+    border-color: transparent;
+}
+
+#homeAccountBtn {
+    background: rgba(13, 26, 58, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+/* ==========================================
+   CHAT HEADER
+========================================== */
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    background: rgba(5, 10, 26, 0.82);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+
+.header-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.header-title img { width: 30px; height: 30px; border-radius: 8px; }
+
+.app-header h1 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.back-btn,
+.menu-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    color: var(--ink);
+}
+.back-btn:hover,
+.menu-btn:hover { background: rgba(130, 170, 255, 0.12); border-color: transparent; }
+
+.menu-container { position: relative; }
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 220px;
+    padding: 6px;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+}
+
+.dropdown-menu button,
+.dropdown-menu a {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+.dropdown-menu button:hover,
+.dropdown-menu a:hover { background: var(--panel-2); }
+
+.dropdown-menu .danger {
+    margin-top: 6px;
+    color: #FF8A8E;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 8px 8px;
+}
+.dropdown-menu .danger:hover { background: rgba(216, 38, 44, 0.16); }
+
+/* ==========================================
+   CHAT
+========================================== */
+
+.chat-container {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 18px 22px;
+}
+
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 190px);
+    padding: 8px 0;
+}
+
+.message {
+    width: fit-content;
+    max-width: 86%;
+    margin: 8px 0;
+    padding: 12px 16px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    border-radius: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.bot {
+    align-self: flex-start;
+    color: #E8EFFF;
+    background: rgba(13, 26, 58, 0.86);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 4px;
+}
+
+.message.user {
+    align-self: flex-end;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue), #1559D6);
+    border: 1px solid rgba(44, 200, 245, 0.25);
+    border-bottom-right-radius: 4px;
+}
+
+.thinking { animation: thinkingPulse 1s ease-in-out infinite alternate; }
+@keyframes thinkingPulse { from { opacity: 0.5; } to { opacity: 1; } }
+
+.input-area {
+    position: sticky;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 7px;
+    background: rgba(10, 22, 52, 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.input-area:focus-within { border-color: var(--cyan); }
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    outline: none;
+}
+.input-area input:focus-visible { outline: none; }
+input::placeholder { color: #7488AB; }
+
+#sendBtn { padding: 10px 22px; border-radius: 11px; }
+
+/* ==========================================
+   MARKDOWN INSIDE ASSISTANT REPLIES
+========================================== */
+
+.message.bot { white-space: normal; }
+.message.bot > :first-child { margin-top: 0; }
+.message.bot > :last-child { margin-bottom: 0; }
+.message.bot p { margin: 0 0 0.85em; }
+.message.bot h1,
+.message.bot h2,
+.message.bot h3,
+.message.bot h4 {
+    margin: 1.15em 0 0.5em;
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+}
+.message.bot h1 { font-size: 1.3em; }
+.message.bot h2 { font-size: 1.18em; }
+.message.bot h3,
+.message.bot h4 { font-size: 1.05em; }
+.message.bot strong { color: #fff; font-weight: 600; }
+.message.bot ul,
+.message.bot ol { margin: 0.35em 0 0.95em; padding-left: 1.5em; }
+.message.bot li { margin: 0.28em 0; }
+.message.bot blockquote {
+    margin: 0.8em 0;
+    padding: 0.15em 0 0.15em 0.9em;
+    color: #C5D3EE;
+    border-left: 3px solid var(--cyan);
+}
+.message.bot code {
+    padding: 0.12em 0.4em;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.9em;
+    color: #8FE3FF;
+    background: rgba(2, 8, 22, 0.7);
+    border-radius: 5px;
+}
+.message.bot pre {
+    max-width: 100%;
+    margin: 0.8em 0;
+    padding: 0.9em;
+    overflow-x: auto;
+    white-space: pre;
+    background: rgba(2, 8, 22, 0.85);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.message.bot pre code { padding: 0; background: transparent; color: #D8E9FF; }
+.message.bot a { color: var(--cyan); text-decoration: underline; overflow-wrap: anywhere; }
+.message.bot hr { margin: 1em 0; border: 0; border-top: 1px solid var(--line-strong); }
+
+/* ==========================================
+   PANELS: HISTORY AND MEMORIES
+========================================== */
+
+.history-panel {
+    position: fixed;
+    top: 72px;
+    left: 12px;
+    right: 12px;
+    max-width: 680px;
+    max-height: 76vh;
+    margin: 0 auto;
+    padding: 16px;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    z-index: 3000;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.history-header h2 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 17px;
+    color: var(--ink);
+}
+.history-header button {
+    padding: 4px 10px;
+    font-size: 16px;
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+}
+
+.history-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+.history-item {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--navy);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+.history-item:hover { background: var(--panel-2); border-color: var(--line-strong); }
+.history-item small { display: block; margin-top: 4px; color: var(--muted); }
+
+/* delete button inside saved-memory rows (script sets inline styles, so !important) */
+.history-item button {
+    background: rgba(216, 38, 44, 0.18) !important;
+    color: #FF9A9D !important;
+    border: 1px solid rgba(216, 38, 44, 0.45) !important;
+    border-radius: 8px !important;
+    padding: 4px 10px !important;
+    font-size: 13px;
+}
+
+.rename-chat-btn { background: #17407F; }
+.delete-chat-btn { background: rgba(216, 38, 44, 0.3); border-color: rgba(216, 38, 44, 0.5); }
+
+/* ==========================================
+   DIALOGS: SIGN-IN AND COMING SOON
+========================================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(3, 7, 18, 0.78);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.dialog {
+    width: min(100%, 420px);
+    padding: 26px 24px;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    border-top: 3px solid var(--tower-red);
+    border-radius: 16px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.dialog h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-head);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+}
+.dialog p { margin: 0 0 8px; color: var(--muted); font-size: 14.5px; }
+
+.coming-soon-card { text-align: center; }
+.coming-soon-card img { margin: 0 auto 14px; border-radius: 14px; }
+.coming-soon-card button { margin-top: 14px; padding: 11px 24px; }
+
+.account-card label { display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: #C9D6F0; }
+.account-card input {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--night);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+}
+.account-card input:focus { border-color: var(--cyan); }
+
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.account-error { min-height: 18px; margin-top: 8px; color: #FF9A9D !important; }
+.account-switch {
+    margin-top: 6px;
+    padding: 8px 0;
+    color: var(--cyan);
+    text-decoration: underline;
+    background: none;
+    border: 0;
+}
+.account-switch:hover { background: none; }
+.account-info { margin-top: 12px; font-size: 12.5px !important; color: #7E90B2 !important; }
+
+/* ==========================================
+   SCROLLBARS
+========================================== */
+
+.history-panel { scrollbar-width: thin; scrollbar-color: #24448A transparent; }
+.history-panel::-webkit-scrollbar { width: 6px; }
+.history-panel::-webkit-scrollbar-thumb { background: #24448A; border-radius: 10px; }
+
+/* ==========================================
+   SMALL SCREENS
+========================================== */
+
+@media (max-width: 760px) {
+    #homeScreen { padding: 84px 20px 24px; justify-content: flex-end; }
+    .welcome-section { max-width: none; }
+    .brand-logo { width: 68px; height: 68px; border-radius: 18px; margin-bottom: 20px; }
+    .home-features { max-width: none; }
+    .home-footer { margin-top: 32px; }
+    .chat-container { padding: 10px 12px 16px; }
+    .message { max-width: 92%; font-size: 15.5px; padding: 11px 14px; }
+    .history-panel { top: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
