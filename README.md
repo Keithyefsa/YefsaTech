@@ -1,2 +1,23 @@
-Hi, I'm Wanasolo Keith Yefsa.
-I'm Learning while building this Website from Scratch For my YefsaTech Group that i hope to Grow into a large Standard Tech Service Providing Company
+# YefsaTech
+
+Company website for **YefsaTech: Technology Made Simple**, live at https://www.yefsatech.online
+
+This is a regular website (not an installable app). Each product or project gets its own app in its own place.
+
+## Structure
+
+```
+index.html          Main page (Home, Projects, Services, About, Contact)
+404.html            Not-found page
+css/styles.css      All site styles
+js/main.js          Year, scroll reveal, projects background slideshow
+assets/images/      Optimised photos (team, project backgrounds, social preview)
+assets/icons/       Brand icon and favicons
+ai/                 Yefsa AI, its own installable app (own manifest and service worker)
+service-worker.js   Clean-up script for the old site-wide worker (leave in place)
+robots.txt, sitemap.xml, CNAME, .nojekyll
+```
+
+## Adding a project
+
+Copy one `product-card` block in the Projects section of `index.html`, then change the link, icon, tag, title and description.
