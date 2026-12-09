@@ -55,10 +55,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
       if (!section) return;
 
       const imageFiles = [
-        'assets/images/projects-bg-3.jpg',
-        'assets/images/projects-bg-2.jpg',
-        'assets/images/projects-bg-1.jpg',
-        'assets/images/projects-bg-4.jpg'
+        '/assets/images/projects-bg-3.jpg',
+        '/assets/images/projects-bg-2.jpg',
+        '/assets/images/projects-bg-1.jpg',
+        '/assets/images/projects-bg-4.jpg'
       ];
 
       // Preload images in their listed order before starting the slideshow.
