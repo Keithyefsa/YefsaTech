@@ -68,14 +68,6 @@
       border-bottom: 1px solid var(--border);
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 14px 0;
-    }
 
 
     /* BRAND: app icon + YefsaTech wordmark (matches the Yefsa AI header) */
@@ -101,27 +93,6 @@
     footer .brand { font-size: 18px; }
     footer .brand img { width: 28px; height: 28px; border-radius: 8px; }
 
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      list-style: none;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      display: block;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      transition: background .2s, color .2s;
-    }
-
-    .nav-links a:hover {
-      background: var(--surface);
-      color: var(--text);
-    }
 
     /* BUTTONS */
 
@@ -753,25 +724,6 @@
     /* MOBILE */
 
     @media (max-width: 760px) {
-      nav {
-        flex-direction: column;
-        justify-content: center;
-        gap: 4px;
-        padding: 5px 0 8px;
-      }
-
-
-      .nav-links {
-        justify-content: center;
-        gap: 2px;
-        flex-wrap: nowrap;
-      }
-
-      .nav-links a {
-        padding: 5px 12px;
-        font-size: 13px;
-      }
-
       .service-grid {
         grid-template-columns: 1fr;
       }
@@ -835,11 +787,6 @@
         font-size: 36px;
       }
 
-      .nav-links a {
-        padding: 5px 9px;
-        font-size: 12px;
-      }
-
       .member-info h3 {
         font-size: 19px;
       }
@@ -855,3 +802,21 @@
 .product-tag { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; font: 700 11px/1.6 "Space Grotesk", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cyan); background: rgba(34,211,238,.10); border: 1px solid rgba(34,211,238,.28); }
 .product-card { min-height: 300px; }
 @media (prefers-reduced-motion: reduce) { .hero-logo { animation: none; } }
+
+/* ---- Header: logo top-left, menu top-right ---- */
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px clamp(14px, 3vw, 28px); }
+header nav { position: relative; }
+.menu-toggle { display: grid; place-content: center; gap: 5px; width: 46px; height: 46px; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; transition: background .2s, border-color .2s; }
+.menu-toggle:hover { border-color: var(--accent-hi); }
+.menu-toggle span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--text); transition: transform .25s, opacity .2s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.nav-links { position: absolute; top: calc(100% + 12px); right: 0; z-index: 20; display: flex; flex-direction: column; gap: 2px; min-width: 230px; padding: 8px; list-style: none; background: rgba(11, 18, 32, 0.98); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 44px rgba(2, 8, 23, 0.6); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; }
+.nav-links.open { opacity: 1; visibility: visible; transform: none; }
+.nav-links a { display: block; padding: 13px 16px; border-radius: 10px; font-size: 16px; font-weight: 600; color: var(--muted); transition: background .2s, color .2s; }
+.nav-links a:hover, .nav-links a:focus-visible { background: var(--surface); color: var(--text); }
+html:not(.js) .menu-toggle { display: none; }
+html:not(.js) .nav-links { position: static; opacity: 1; visibility: visible; transform: none; flex-direction: row; flex-wrap: wrap; min-width: 0; border: 0; box-shadow: none; background: none; }
+@media (max-width: 760px) { .nav-links { min-width: min(260px, calc(100vw - 28px)); } }
+@media (prefers-reduced-motion: reduce) { .nav-links, .menu-toggle span { transition: none; } }
