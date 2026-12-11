@@ -820,3 +820,8 @@ html:not(.js) .menu-toggle { display: none; }
 html:not(.js) .nav-links { position: static; opacity: 1; visibility: visible; transform: none; flex-direction: row; flex-wrap: wrap; min-width: 0; border: 0; box-shadow: none; background: none; }
 @media (max-width: 760px) { .nav-links { min-width: min(260px, calc(100vw - 28px)); } }
 @media (prefers-reduced-motion: reduce) { .nav-links, .menu-toggle span { transition: none; } }
+
+/* Social icons: 2 rows x 3 columns on mobile */
+@media (max-width: 760px) {
+  .social-icons { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 26px 0; max-width: 260px; margin: 24px auto; }
+}
