@@ -109,3 +109,19 @@ document.getElementById("year").textContent = new Date().getFullYear();
         window.setInterval(showNextImage, 6000);
       });
     })();
+
+// 5. Menu (3-bar button, top right)
+(function () {
+  var btn = document.getElementById("menuToggle");
+  var menu = document.getElementById("siteMenu");
+  if (!btn || !menu) return;
+  function setOpen(open) {
+    menu.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); btn.focus(); } });
+})();
