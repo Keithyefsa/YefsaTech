@@ -125,3 +125,49 @@ document.getElementById("year").textContent = new Date().getFullYear();
   document.addEventListener("click", function (e) { if (!menu.contains(e.target)) setOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); btn.focus(); } });
 })();
+
+// 6. Quick actions dock: Chat, Billing and the light / dim theme switch
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("dockTheme");
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(light) {
+    if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+    if (metaTheme) metaTheme.setAttribute("content", light ? "#f5f8fd" : "#0b1220");
+    if (!themeBtn) return;
+    themeBtn.querySelector("i").className = "fa-solid " + (light ? "fa-moon" : "fa-sun");
+    themeBtn.querySelector("span").textContent = light ? "Dim" : "Light";
+    themeBtn.setAttribute("aria-label", light ? "Switch to dim theme" : "Switch to light theme");
+  }
+  applyTheme(root.dataset.theme === "light");
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    var light = root.dataset.theme !== "light";
+    applyTheme(light);
+    try { localStorage.setItem("yt_theme", light ? "light" : "dark"); } catch (e) {}
+  });
+
+  var openSheet = null, opener = null;
+  function show(sheet, btn) {
+    if (!sheet) return;
+    opener = btn; openSheet = sheet;
+    sheet.hidden = false;
+    document.body.classList.add("sheet-open");
+    var x = sheet.querySelector("[data-close]"); if (x) x.focus();
+  }
+  function hide() {
+    if (!openSheet) return;
+    openSheet.hidden = true; openSheet = null;
+    document.body.classList.remove("sheet-open");
+    if (opener) opener.focus();
+  }
+  var chatBtn = document.getElementById("dockChat"), billBtn = document.getElementById("dockBilling");
+  var chatSheet = document.getElementById("chatSheet"), billSheet = document.getElementById("billSheet");
+  if (chatBtn) chatBtn.addEventListener("click", function () {
+    var f = document.getElementById("chatFrame");
+    if (f && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src"));
+    show(chatSheet, chatBtn);
+  });
+  if (billBtn) billBtn.addEventListener("click", function () { show(billSheet, billBtn); });
+  document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", hide); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+})();
