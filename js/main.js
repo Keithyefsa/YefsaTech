@@ -143,7 +143,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   if (themeBtn) themeBtn.addEventListener("click", function () {
     var light = root.dataset.theme !== "light";
     applyTheme(light);
-    try { localStorage.setItem("yt_theme", light ? "light" : "dark"); } catch (e) {}
+    if (window.ytSaveTheme) window.ytSaveTheme(light);
   });
 
   var openSheet = null, opener = null;
@@ -170,4 +170,30 @@ document.getElementById("year").textContent = new Date().getFullYear();
   if (billBtn) billBtn.addEventListener("click", function () { show(billSheet, billBtn); });
   document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", hide); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+})();
+
+// 7. Cookie choice (Only essential / Accept all). The choice itself is the one essential item stored.
+(function () {
+  var KEY = "yt_consent", box = document.getElementById("consent");
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function currentTheme() { return document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
+  window.ytSaveTheme = function (light) {
+    var v = light ? "light" : "dark";
+    try {
+      if (get(KEY) === "all") { localStorage.setItem("yt_theme", v); sessionStorage.removeItem("yt_theme"); }
+      else { sessionStorage.setItem("yt_theme", v); }
+    } catch (e) {}
+  };
+  function choose(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    try {
+      if (v === "all") { localStorage.setItem("yt_theme", currentTheme()); sessionStorage.removeItem("yt_theme"); }
+      else { localStorage.removeItem("yt_theme"); sessionStorage.setItem("yt_theme", currentTheme()); }
+    } catch (e) {}
+    if (box) box.hidden = true;
+  }
+  if (!box) return;
+  if (!get(KEY)) box.hidden = false;
+  document.getElementById("consentAll").addEventListener("click", function () { choose("all"); });
+  document.getElementById("consentEssential").addEventListener("click", function () { choose("essential"); });
 })();
