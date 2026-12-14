@@ -9,8 +9,8 @@ This is a regular website (not an installable app). Each product or project gets
 ```
 index.html          Main page (Home, Projects, Services, About, Contact)
 404.html            Not-found page
-css/styles.css      All site styles
-js/main.js          Year, scroll reveal, projects background slideshow
+css/styles.css      All site styles (includes the light theme and bottom dock)
+js/main.js          Year, scroll reveal, projects slideshow, menu, bottom dock (Chat, Billing, theme)
 assets/images/      Optimised photos (team, project backgrounds, social preview)
 assets/icons/       Brand icon and favicons
 ai/                 Yefsa AI, its own installable app (own manifest and service worker)

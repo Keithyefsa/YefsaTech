@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="/css/styles.css">
 
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('yt_theme')==='light'){document.documentElement.dataset.theme='light';}}catch(e){}</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"YefsaTech","url":"https://www.yefsatech.online/","logo":"https://www.yefsatech.online/assets/icons/icon-512.png","slogan":"Technology Made Simple"}
   </script>
@@ -228,6 +228,33 @@
       <p>Technology Made Simple.</p>
     </div>
   </footer>
+
+  <!-- QUICK ACTIONS DOCK -->
+  <nav class="dock" aria-label="Quick actions">
+    <button type="button" class="dock-btn" id="dockChat" aria-haspopup="dialog"><i class="fa-regular fa-comment-dots"></i><span>Chat</span></button>
+    <button type="button" class="dock-btn" id="dockBilling" aria-haspopup="dialog"><i class="fa-solid fa-shop"></i><span>Billing</span></button>
+    <button type="button" class="dock-btn" id="dockTheme" aria-label="Switch to light theme"><i class="fa-solid fa-sun"></i><span>Light</span></button>
+  </nav>
+
+  <div class="sheet" id="chatSheet" role="dialog" aria-modal="true" aria-label="Chat with Yefsa" hidden>
+    <div class="sheet-bar"><img src="/assets/icons/brand-64.png" alt="" width="32" height="32"><b>Yefsa</b><button type="button" class="sheet-x" data-close aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button></div>
+    <p class="greet">Yooo, I'm Yefsa... Ask anything</p>
+    <iframe id="chatFrame" title="Yefsa AI chat" data-src="https://keithyefsa.github.io/yefsa-ai-frontend/" allow="clipboard-write; microphone"></iframe>
+  </div>
+
+  <div class="sheet" id="billSheet" role="dialog" aria-modal="true" aria-label="BMY plans and billing" hidden>
+    <div class="sheet-bar"><img src="/assets/icons/brand-64.png" alt="" width="32" height="32"><b>Plans &amp; billing</b><button type="button" class="sheet-x" data-close aria-label="Close billing"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="sheet-body">
+      <p class="sheet-intro">BMY plans, Business Management by Yefsa.</p>
+      <div class="plan"><small>Plan</small><h3>Free</h3><p>2 users &middot; 30 products</p><ul><li>Products, stock levels and point of sale with barcode scanning</li><li>Sales, receipts and customers</li><li>Expenses, sales and stock reports</li></ul></div>
+      <div class="plan"><small>Plan</small><h3>Basic</h3><p>5 users &middot; 500 products</p><ul><li>Everything in Free</li><li>Stock adjustments, movements and stock counts</li><li>Suppliers, purchases and receiving</li><li>Quotes, invoices, income and financial reports</li><li>Asset register and custom role permissions</li></ul></div>
+      <div class="plan"><small>Plan</small><h3>Premium</h3><p>Unlimited users and products</p><ul><li>Everything in Basic</li><li>Employees, attendance, leave and payroll (NSSF / PAYE)</li><li>Returns, refunds and customer statements</li><li>Audit log, advanced reports and no adverts on documents</li></ul></div>
+      <div class="sheet-actions">
+        <a class="button" href="https://keithyefsa.github.io/BMY/" target="_blank" rel="noopener noreferrer">Open BMY</a>
+        <a class="button button-outline" href="https://wa.me/256746493603?text=Hello%20YefsaTech%2C%20I%20would%20like%20to%20upgrade%20my%20BMY%20plan." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Upgrade on WhatsApp</a>
+      </div>
+    </div>
+  </div>
 
   <script src="/js/main.js" defer></script>
 </body>
