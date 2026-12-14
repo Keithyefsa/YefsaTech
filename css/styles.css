@@ -825,3 +825,42 @@ html:not(.js) .nav-links { position: static; opacity: 1; visibility: visible; tr
 @media (max-width: 760px) {
   .social-icons { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: 26px 0; max-width: 260px; margin: 24px auto; }
 }
+
+/* ===== QUICK ACTIONS DOCK ===== */
+body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: rgba(11, 18, 32, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--border); }
+.dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; background: none; border: 0; border-radius: 12px; color: var(--muted); font: 600 11px/1.2 "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: color .2s, background .2s; }
+.dock-btn i { font-size: 21px; }
+.dock-btn:hover, .dock-btn:focus-visible { color: var(--accent-hi); background: var(--surface); }
+@media (min-width: 761px) { .dock { left: 50%; right: auto; bottom: 16px; width: 380px; transform: translateX(-50%); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); } }
+.sheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--bg); }
+.sheet[hidden] { display: none; }
+.sheet-bar { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; border-bottom: 1px solid var(--border); background: var(--bg-alt); }
+.sheet-bar img { border-radius: 9px; }
+.sheet-bar b { flex: 1; font-family: "Sora", sans-serif; font-size: 18px; }
+.sheet-x { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; }
+.greet { margin: 12px 14px 0; align-self: flex-start; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 600; }
+#chatFrame { flex: 1; width: 100%; margin-top: 10px; border: 0; background: var(--bg); }
+.sheet-body { flex: 1; overflow: auto; padding: 16px 14px calc(24px + env(safe-area-inset-bottom, 0px)); width: min(560px, 100%); margin: 0 auto; }
+.sheet-intro { color: var(--muted); margin-bottom: 12px; }
+.plan { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; }
+.plan small { color: var(--muted); }
+.plan h3 { font-family: "Sora", sans-serif; font-size: 24px; margin: 2px 0; }
+.plan > p { font-weight: 600; color: var(--accent-hi); }
+.plan ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 14px; }
+.sheet-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.sheet-actions .button { text-align: center; }
+body.sheet-open { overflow: hidden; }
+
+/* ===== LIGHT THEME ===== */
+html[data-theme="light"] { color-scheme: light; --bg: #f5f8fd; --bg-alt: #eaf0fa; --surface: #ffffff; --surface-2: #eef3fb; --border: #d6e0f0; --text: #0f1b33; --muted: #46587a; --accent: #1d5fe0; --accent-hi: #1d5fe0; --cyan: #0b8fb0; --shadow: 0 10px 30px rgba(15, 35, 80, .10); }
+html[data-theme="light"] header { background: rgba(255, 255, 255, .94); border-bottom: 1px solid var(--border); }
+html[data-theme="light"] .nav-links { background: rgba(255, 255, 255, .99); box-shadow: var(--shadow); }
+html[data-theme="light"] .hero { background: radial-gradient(ellipse at 85% 20%, rgba(29, 95, 224, .10), transparent 45%), var(--bg); }
+html[data-theme="light"] .about-visual { background: linear-gradient(160deg, #e3ecfb, var(--bg-alt) 70%); }
+html[data-theme="light"] .social-icons a { color: var(--text); }
+html[data-theme="light"] footer { background: #ffffff; border-top: 1px solid var(--border); }
+html[data-theme="light"] footer p { color: var(--muted); }
+html[data-theme="light"] .dock { background: rgba(255, 255, 255, .95); }
+/* the projects band sits on photos, so it keeps its dark look */
+html[data-theme="light"] .products-section { --bg: #0b1220; --bg-alt: #0f1a2e; --surface: #131f36; --surface-2: #182745; --border: #24365a; --text: #f1f5fb; --muted: #a7b4cc; --accent-hi: #60a5fa; --cyan: #22d3ee; }
