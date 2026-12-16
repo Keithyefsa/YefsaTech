@@ -231,13 +231,14 @@
 
   <!-- QUICK ACTIONS DOCK -->
   <nav class="dock" aria-label="Quick actions">
-    <button type="button" class="dock-btn" id="dockChat" aria-haspopup="dialog"><i class="fa-regular fa-comment-dots"></i><span>Chat</span></button>
-    <button type="button" class="dock-btn" id="dockBilling" aria-haspopup="dialog"><i class="fa-solid fa-shop"></i><span>Billing</span></button>
-    <button type="button" class="dock-btn" id="dockTheme" aria-label="Switch to light theme"><i class="fa-solid fa-sun"></i><span>Light</span></button>
+    <button type="button" class="dock-btn is-active" id="dockHome" aria-label="Home"><span class="dock-ic"><i class="fa-solid fa-house"></i></span><span class="dock-lb">Home</span></button>
+    <button type="button" class="dock-btn" id="dockChat" aria-haspopup="dialog"><span class="dock-ic"><i class="fa-regular fa-comment-dots"></i></span><span class="dock-lb">Chat</span></button>
+    <button type="button" class="dock-btn" id="dockBilling" aria-haspopup="dialog"><span class="dock-ic"><i class="fa-solid fa-shop"></i></span><span class="dock-lb">Billing</span></button>
+    <button type="button" class="dock-btn" id="dockTheme" aria-label="Switch to light theme"><span class="dock-ic"><i class="fa-solid fa-sun"></i></span><span class="dock-lb">Light</span></button>
   </nav>
 
-  <div class="sheet" id="chatSheet" role="dialog" aria-modal="true" aria-label="Chat with Yefsa" hidden>
-    <div class="sheet-bar"><img src="/assets/icons/brand-64.png" alt="" width="32" height="32"><b>Yefsa</b><button type="button" class="sheet-x" data-close aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="sheet" id="chatSheet" role="dialog" aria-modal="true" aria-label="Chat with Yefsa AI" hidden>
+    <div class="sheet-bar"><img src="/assets/icons/brand-64.png" alt="" width="32" height="32"><b>Yefsa AI</b><button type="button" class="sheet-x" data-close aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button></div>
     <iframe id="chatFrame" title="Yefsa AI chat" data-src="https://keithyefsa.github.io/yefsa-ai-frontend/?embed=1" allow="clipboard-write; microphone"></iframe>
   </div>
 
