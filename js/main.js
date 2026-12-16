@@ -136,7 +136,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (metaTheme) metaTheme.setAttribute("content", light ? "#f5f8fd" : "#0b1220");
     if (!themeBtn) return;
     themeBtn.querySelector("i").className = "fa-solid " + (light ? "fa-moon" : "fa-sun");
-    themeBtn.querySelector("span").textContent = light ? "Dim" : "Light";
+    themeBtn.querySelector(".dock-lb").textContent = light ? "Dim" : "Light";
     themeBtn.setAttribute("aria-label", light ? "Switch to dim theme" : "Switch to light theme");
   }
   applyTheme(root.dataset.theme === "light");
@@ -168,6 +168,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
     show(chatSheet, chatBtn);
   });
   if (billBtn) billBtn.addEventListener("click", function () { show(billSheet, billBtn); });
+  var homeBtn = document.getElementById("dockHome");
+  if (homeBtn) homeBtn.addEventListener("click", function () {
+    hide();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
   document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", hide); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
 })();
