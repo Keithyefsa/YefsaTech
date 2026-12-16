@@ -827,12 +827,16 @@ html:not(.js) .nav-links { position: static; opacity: 1; visibility: visible; tr
 }
 
 /* ===== QUICK ACTIONS DOCK ===== */
-body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: rgba(11, 18, 32, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--border); }
-.dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; background: none; border: 0; border-radius: 12px; color: var(--muted); font: 600 11px/1.2 "Inter", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: color .2s, background .2s; }
-.dock-btn i { font-size: 21px; }
-.dock-btn:hover, .dock-btn:focus-visible { color: var(--accent-hi); background: var(--surface); }
-@media (min-width: 761px) { .dock { left: 50%; right: auto; bottom: 16px; width: 380px; transform: translateX(-50%); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); } }
+body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.dock { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; gap: 2px; padding: 6px; background: rgba(15, 26, 46, .88); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgba(96, 165, 250, .22); border-radius: 24px; box-shadow: 0 14px 34px rgba(2, 8, 23, .45), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.dock-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 2px 6px; background: none; border: 0; border-radius: 18px; color: var(--muted); cursor: pointer; font-family: "Inter", sans-serif; -webkit-tap-highlight-color: transparent; }
+.dock-ic { display: grid; place-items: center; width: 46px; height: 32px; border-radius: 16px; font-size: 17px; transition: background .25s, color .25s, transform .2s, box-shadow .25s; }
+.dock-lb { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.dock-btn:hover .dock-ic, .dock-btn:focus-visible .dock-ic { background: rgba(96, 165, 250, .16); color: var(--text); }
+.dock-btn:active .dock-ic { transform: scale(.92); }
+.dock-btn.is-active { color: var(--text); }
+.dock-btn.is-active .dock-ic { background: linear-gradient(135deg, #2563eb, #22d3ee); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, .45); }
+@media (min-width: 761px) { .dock { left: 50%; right: auto; width: 400px; transform: translateX(-50%); } }
 .sheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--bg); }
 .sheet[hidden] { display: none; }
 .sheet-bar { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; border-bottom: 1px solid var(--border); background: var(--bg-alt); }
@@ -880,3 +884,15 @@ html[data-theme="light"] .products-section { color: #f1f5fb; --bg: #0b1220; --bg
 .legal p, .legal li { color: var(--muted); margin-bottom: 8px; }
 .legal ul { margin-left: 20px; }
 .legal a { color: var(--accent-hi); text-decoration: underline; }
+
+html[data-theme="light"] .dock { border-color: var(--border); box-shadow: 0 14px 34px rgba(15, 35, 80, .16); }
+html[data-theme="light"] .dock-btn:hover .dock-ic, html[data-theme="light"] .dock-btn:focus-visible .dock-ic { background: rgba(29, 95, 224, .10); }
+
+/* ===== HEADER: same size and font as the Plans & billing bar ===== */
+header .brand { font-size: 18px; gap: 10px; }
+header .brand img { width: 32px; height: 32px; border-radius: 9px; }
+.header-inner { padding: 10px 14px; }
+.menu-toggle { width: 38px; height: 38px; gap: 4px; border-radius: 10px; }
+.menu-toggle span { width: 18px; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
