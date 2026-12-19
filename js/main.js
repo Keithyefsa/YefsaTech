@@ -126,18 +126,20 @@ document.getElementById("year").textContent = new Date().getFullYear();
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); btn.focus(); } });
 })();
 
-// 6. Quick actions dock: Chat, Billing and the light / dim theme switch
+// 6. Header theme switch and quick actions dock: Chat and Billing
 (function () {
   var root = document.documentElement;
-  var themeBtn = document.getElementById("dockTheme");
+  var themeBtn = document.getElementById("headerThemeToggle");
   var metaTheme = document.querySelector('meta[name="theme-color"]');
   function applyTheme(light) {
     if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
     if (metaTheme) metaTheme.setAttribute("content", light ? "#f5f8fd" : "#0b1220");
     if (!themeBtn) return;
-    themeBtn.querySelector("i").className = "fa-solid " + (light ? "fa-moon" : "fa-sun");
-    themeBtn.querySelector(".dock-lb").textContent = light ? "Dim" : "Light";
-    themeBtn.setAttribute("aria-label", light ? "Switch to dim theme" : "Switch to light theme");
+    themeBtn.setAttribute("aria-checked", light ? "true" : "false");
+    var thumbIcon = themeBtn.querySelector(".theme-switch-thumb i");
+    if (thumbIcon) thumbIcon.className = "fa-solid " + (light ? "fa-sun" : "fa-moon");
+    themeBtn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    themeBtn.title = light ? "Switch to dark theme" : "Switch to light theme";
   }
   applyTheme(root.dataset.theme === "light");
   if (themeBtn) themeBtn.addEventListener("click", function () {
