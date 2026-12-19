@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1220">
 
-  <title>YefsaTech | Technology Made Simple</title>
-  <meta name="description" content="YefsaTech builds modern websites, software, AI tools and business technology, and provides practical IT support.">
+  <title>YefsaTech | Turning Ideas into Digital Reality</title>
+  <meta name="description" content="YefsaTech turns ideas into digital reality through modern websites, software, AI tools and practical business technology.">
   <link rel="canonical" href="https://www.yefsatech.online/">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,16 +18,16 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="YefsaTech">
-  <meta property="og:title" content="YefsaTech | Technology Made Simple">
-  <meta property="og:description" content="Websites, software, AI and business technology solutions.">
+  <meta property="og:title" content="YefsaTech | Turning Ideas into Digital Reality">
+  <meta property="og:description" content="Turning Ideas into Digital Reality through websites, software, AI and business technology.">
   <meta property="og:url" content="https://www.yefsatech.online/">
   <meta property="og:image" content="https://www.yefsatech.online/assets/images/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="YefsaTech: Technology Made Simple">
+  <meta property="og:image:alt" content="YefsaTech: Turning Ideas into Digital Reality">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="YefsaTech | Technology Made Simple">
-  <meta name="twitter:description" content="Technology Made Simple.">
+  <meta name="twitter:title" content="YefsaTech | Turning Ideas into Digital Reality">
+  <meta name="twitter:description" content="Turning Ideas into Digital Reality.">
   <meta name="twitter:image" content="https://www.yefsatech.online/assets/images/og-cover.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@
 
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('yt_theme')==='light'||sessionStorage.getItem('yt_theme')==='light'){document.documentElement.dataset.theme='light';}}catch(e){}</script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"YefsaTech","url":"https://www.yefsatech.online/","logo":"https://www.yefsatech.online/assets/icons/icon-512.png","slogan":"Technology Made Simple"}
+  {"@context":"https://schema.org","@type":"Organization","name":"YefsaTech","url":"https://www.yefsatech.online/","logo":"https://www.yefsatech.online/assets/icons/icon-512.png","slogan":"Turning Ideas into Digital Reality"}
   </script>
 </head>
 
@@ -49,7 +49,12 @@
     <div class="header-inner">
       <a href="#home" class="brand" aria-label="YefsaTech home"><img src="/assets/icons/brand-64.png" alt="" width="44" height="44"><span>YefsaTech</span></a>
       <nav aria-label="Main">
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+        <div class="header-actions">
+          <button type="button" class="theme-switch" id="headerThemeToggle" role="switch" aria-checked="false" aria-label="Switch to light theme" title="Change colour theme">
+            <span class="theme-switch-track"><i class="fa-solid fa-sun theme-sun"></i><span class="theme-switch-thumb"><i class="fa-solid fa-moon"></i></span></span>
+          </button>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+        </div>
         <ul class="nav-links" id="siteMenu">
           <li><a href="#home">Home</a></li>
           <li><a href="#projects">Projects</a></li>
@@ -67,8 +72,7 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">EXPLORE YEFSATECH</span>
-          <h1>Technology for a <span>Smarter</span> Future.</h1>
+          <h1>Turning Ideas into <span>Digital Reality.</span></h1>
           <p>We bring ideas to life through modern websites, creative digital solutions and reliable IT support. Simple technology. Powerful possibilities.</p>
           <div class="hero-buttons">
             <a href="#projects" class="button">See Our Projects</a>
@@ -225,7 +229,7 @@
     <div class="container footer-content">
       <a href="#home" class="brand" aria-label="YefsaTech home"><img src="/assets/icons/brand-64.png" alt="" width="28" height="28"><span>YefsaTech</span></a>
       <p>© <span id="year">2026</span> YefsaTech. All rights reserved.</p>
-      <p>Technology Made Simple. &middot; <a href="/privacy.html">Privacy &amp; Cookies</a></p>
+      <p>Turning Ideas into Digital Reality. &middot; <a href="/privacy.html">Privacy &amp; Cookies</a></p>
     </div>
   </footer>
 
@@ -234,7 +238,6 @@
     <button type="button" class="dock-btn is-active" id="dockHome" aria-label="Home"><span class="dock-ic"><i class="fa-solid fa-house"></i></span><span class="dock-lb">Home</span></button>
     <button type="button" class="dock-btn" id="dockChat" aria-haspopup="dialog"><span class="dock-ic"><i class="fa-regular fa-comment-dots"></i></span><span class="dock-lb">Chat</span></button>
     <button type="button" class="dock-btn" id="dockBilling" aria-haspopup="dialog"><span class="dock-ic"><i class="fa-solid fa-shop"></i></span><span class="dock-lb">Billing</span></button>
-    <button type="button" class="dock-btn" id="dockTheme" aria-label="Switch to light theme"><span class="dock-ic"><i class="fa-solid fa-sun"></i></span><span class="dock-lb">Light</span></button>
   </nav>
 
   <div class="sheet" id="chatSheet" role="dialog" aria-modal="true" aria-label="Chat with Yefsa AI" hidden>
@@ -258,7 +261,7 @@
 
   <!-- COOKIE CHOICE -->
   <div class="consent" id="consent" role="dialog" aria-label="Cookie preferences" hidden>
-    <p>We use cookies and similar storage to keep the site working and to remember your preferences, like your light or dim theme. You can accept all of them, or keep only the ones the site needs to function. Read our <a href="/privacy.html">Privacy &amp; Cookie Policy</a>.</p>
+    <p>We use cookies and similar storage to keep the site working and to remember your preferences, like your colour theme. You can accept all of them, or keep only the ones the site needs to function. Read our <a href="/privacy.html">Privacy &amp; Cookie Policy</a>.</p>
     <div class="consent-actions">
       <button type="button" class="consent-ghost" id="consentEssential">Only essential</button>
       <button type="button" class="button" id="consentAll">Accept all</button>
