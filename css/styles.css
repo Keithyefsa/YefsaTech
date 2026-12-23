@@ -920,10 +920,11 @@ header .brand img { width: 32px; height: 32px; border-radius: 9px; }
 .footer-grid h3 { font-size: 15px; margin-bottom: 8px; }
 .footer-grid > div > a:not(.brand), .footer-grid button { display: block; padding: 5px 0; border: 0; background: none; font: 400 14px "Inter", sans-serif; color: var(--muted); cursor: pointer; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 24px; padding-top: 16px; padding-bottom: 72px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-.chat-bubble { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 55; width: 58px; height: 58px; border: 0; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #22d3ee); color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 8px 22px rgba(37, 99, 235, .5); }
-.chat-pop { position: fixed; left: 12px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 55; display: flex; flex-direction: column; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100dvh - 110px)); overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 18px 50px rgba(2, 8, 23, .55); }
+.chat-bubble { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 55; display: flex; align-items: center; gap: 9px; height: 54px; padding: 0 20px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #2563eb, #0e7490); color: #fff; font: 700 15px "Inter", sans-serif; cursor: pointer; box-shadow: 0 8px 22px rgba(37, 99, 235, .5); }
+.chat-bubble i { font-size: 20px; }
+.chat-bubble[hidden] { display: none; }
+.chat-pop { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: var(--bg); }
 .chat-pop[hidden] { display: none; }
-.chat-pop .sheet-bar { padding-top: 10px; }
 .chat-pop a.sheet-x { display: grid; place-items: center; color: var(--whatsapp); }
 @media (max-width: 760px) {
   .quick-row { grid-template-columns: repeat(2, 1fr); }
