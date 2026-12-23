@@ -158,8 +158,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (open && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src"));
     chat.hidden = !open;
     bubble.setAttribute("aria-expanded", open ? "true" : "false");
-    bubble.setAttribute("aria-label", open ? "Close chat" : "Open chat");
-    bubble.firstElementChild.className = "fa-solid " + (open ? "fa-xmark" : "fa-comment-dots");
+    bubble.hidden = open;
+    document.body.classList.toggle("sheet-open", open);
   }
   function setBilling(open, from) {
     if (!billSheet) return;
