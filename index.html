@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=2">
 
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('yt_theme')==='light'||sessionStorage.getItem('yt_theme')==='light'){document.documentElement.dataset.theme='light';}}catch(e){}</script>
   <script type="application/ld+json">
@@ -44,6 +44,8 @@
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="topbar"><div class="container"><span>Websites, IT support and business software</span><a href="https://wa.me/256746493603?text=Hello%20YefsaTech%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> 0746 493 603</a></div></div>
 
   <header>
     <div class="header-inner">
@@ -59,6 +61,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#services">Services</a></li>
+          <li><button type="button" data-open="billing">Plans &amp; billing</button></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -82,6 +85,24 @@
         <div class="hero-art">
           <img class="hero-logo" src="/assets/icons/icon-512.png" alt="YefsaTech logo" width="170" height="170">
           <div class="floating-label">Innovation starts here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK TILES -->
+    <section class="quick" aria-labelledby="quickTitle">
+      <div class="container">
+        <h2 id="quickTitle">What do you need?</h2>
+        <div class="quick-row">
+          <a href="#services"><i class="fa-solid fa-code"></i>Website</a>
+          <a href="#services"><i class="fa-solid fa-screwdriver-wrench"></i>IT support</a>
+          <a href="https://keithyefsa.github.io/BMY/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-briefcase"></i>Business software</a>
+          <button type="button" data-open="chat"><i class="fa-regular fa-comment-dots"></i>AI assistant</button>
+        </div>
+        <div class="perks">
+          <button type="button" data-open="billing"><b>Start free with BMY</b><span>2 users and 30 products</span></button>
+          <button type="button" data-open="billing"><b>Grow when you're ready</b><span>See the Basic and Premium plans</span></button>
+          <a href="https://wa.me/256746493603?text=Hello%20YefsaTech%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer"><b>Talk on WhatsApp</b><span>Tell us about your project</span></a>
         </div>
       </div>
     </section>
@@ -226,22 +247,22 @@
   </main>
 
   <footer>
-    <div class="container footer-content">
-      <a href="#home" class="brand" aria-label="YefsaTech home"><img src="/assets/icons/brand-64.png" alt="" width="28" height="28"><span>YefsaTech</span></a>
-      <p>© <span id="year">2026</span> YefsaTech. All rights reserved.</p>
-      <p>Turning Ideas into Digital Reality. &middot; <a href="/privacy.html">Privacy &amp; Cookies</a></p>
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="brand" aria-label="YefsaTech home"><img src="/assets/icons/brand-64.png" alt="" width="28" height="28"><span>YefsaTech</span></a>
+        <p>Turning Ideas into Digital Reality.</p>
+      </div>
+      <div><h3>Explore</h3><a href="#projects">Projects</a><a href="#services">Services</a><a href="#about">About</a><button type="button" data-open="billing">Plans &amp; billing</button></div>
+      <div><h3>Products</h3><a href="https://keithyefsa.github.io/yefsa-ai-frontend/" target="_blank" rel="noopener noreferrer">Yefsa AI</a><a href="https://keithyefsa.github.io/BMY/" target="_blank" rel="noopener noreferrer">BMY</a><a href="https://keithyefsa.github.io/faridi-sky-reporting/" target="_blank" rel="noopener noreferrer">Faridi Sky Energy</a></div>
+      <div><h3>Contact</h3><a href="https://wa.me/256746493603?text=Hello%20YefsaTech%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer">WhatsApp 0746 493 603</a><a href="#contact">Get in touch</a></div>
     </div>
+    <div class="container footer-base"><span>© <span id="year">2026</span> YefsaTech. All rights reserved.</span><a href="/privacy.html">Privacy &amp; Cookies</a></div>
   </footer>
 
-  <!-- QUICK ACTIONS DOCK -->
-  <nav class="dock" aria-label="Quick actions">
-    <button type="button" class="dock-btn is-active" id="dockHome" aria-label="Home"><span class="dock-ic"><i class="fa-solid fa-house"></i></span><span class="dock-lb">Home</span></button>
-    <button type="button" class="dock-btn" id="dockChat" aria-haspopup="dialog"><span class="dock-ic"><i class="fa-regular fa-comment-dots"></i></span><span class="dock-lb">Chat</span></button>
-    <button type="button" class="dock-btn" id="dockBilling" aria-haspopup="dialog"><span class="dock-ic"><i class="fa-solid fa-shop"></i></span><span class="dock-lb">Billing</span></button>
-  </nav>
+  <button type="button" class="chat-bubble" id="chatBubble" aria-label="Open chat" aria-expanded="false" aria-controls="chatSheet"><i class="fa-solid fa-comment-dots"></i></button>
 
-  <div class="sheet" id="chatSheet" role="dialog" aria-modal="true" aria-label="Chat with Yefsa AI" hidden>
-    <div class="sheet-bar"><img src="/assets/icons/brand-64.png" alt="" width="32" height="32"><b>Yefsa AI</b><button type="button" class="sheet-x" data-close aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="chat-pop" id="chatSheet" role="dialog" aria-label="Chat with Yefsa AI" hidden>
+    <div class="sheet-bar"><img src="/assets/icons/brand-64.png" alt="" width="32" height="32"><b>Yefsa AI</b><a class="sheet-x" href="https://wa.me/256746493603?text=Hello%20YefsaTech%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp instead"><i class="fa-brands fa-whatsapp"></i></a><button type="button" class="sheet-x" data-close aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button></div>
     <iframe id="chatFrame" title="Yefsa AI chat" data-src="https://keithyefsa.github.io/yefsa-ai-frontend/?embed=1" allow="clipboard-write; microphone"></iframe>
   </div>
 
@@ -268,6 +289,6 @@
     </div>
   </div>
 
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=2" defer></script>
 </body>
 </html>
