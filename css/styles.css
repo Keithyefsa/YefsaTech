@@ -932,3 +932,9 @@ header .brand img { width: 32px; height: 32px; border-radius: 9px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
+
+.contact-item { display: flex; gap: 14px; padding: 8px 0; font-size: 15px; }
+.contact-item i { width: 20px; margin-top: 4px; font-size: 18px; text-align: center; color: var(--text); }
+.contact-item small { display: block; font-size: 13px; color: var(--muted); }
+.contact-item a, .contact-item b { font-weight: 500; color: var(--text); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .footer-grid > .footer-contact { grid-column: 1 / -1; } }
