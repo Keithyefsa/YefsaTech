@@ -126,7 +126,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setOpen(false); btn.focus(); } });
 })();
 
-// 6. Header theme switch and quick actions dock: Chat and Billing
+// 6. Header theme switch, billing sheet and floating chat
 (function () {
   var root = document.documentElement;
   var themeBtn = document.getElementById("headerThemeToggle");
@@ -148,35 +148,46 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (window.ytSaveTheme) window.ytSaveTheme(light);
   });
 
-  var openSheet = null, opener = null;
-  function show(sheet, btn) {
-    if (!sheet) return;
-    opener = btn; openSheet = sheet;
-    sheet.hidden = false;
-    document.body.classList.add("sheet-open");
-    var x = sheet.querySelector("[data-close]"); if (x) x.focus();
-  }
-  function hide() {
-    if (!openSheet) return;
-    openSheet.hidden = true; openSheet = null;
-    document.body.classList.remove("sheet-open");
-    if (opener) opener.focus();
-  }
-  var chatBtn = document.getElementById("dockChat"), billBtn = document.getElementById("dockBilling");
-  var chatSheet = document.getElementById("chatSheet"), billSheet = document.getElementById("billSheet");
-  if (chatBtn) chatBtn.addEventListener("click", function () {
+  // Billing sheet (opened from the menu, tiles and footer) and floating chat
+  var billSheet = document.getElementById("billSheet"), chat = document.getElementById("chatSheet");
+  var bubble = document.getElementById("chatBubble"), menuBtn = document.getElementById("menuToggle");
+  var billOpener = null;
+  function setChat(open) {
+    if (!chat || !bubble) return;
     var f = document.getElementById("chatFrame");
-    if (f && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src"));
-    show(chatSheet, chatBtn);
+    if (open && !f.getAttribute("src")) f.setAttribute("src", f.getAttribute("data-src"));
+    chat.hidden = !open;
+    bubble.setAttribute("aria-expanded", open ? "true" : "false");
+    bubble.setAttribute("aria-label", open ? "Close chat" : "Open chat");
+    bubble.firstElementChild.className = "fa-solid " + (open ? "fa-xmark" : "fa-comment-dots");
+  }
+  function setBilling(open, from) {
+    if (!billSheet) return;
+    billSheet.hidden = !open;
+    document.body.classList.toggle("sheet-open", open);
+    if (open) {
+      // a button inside the closed menu can't take focus back, so use the menu button
+      billOpener = from && from.closest(".nav-links") ? menuBtn : from;
+      var menu = document.getElementById("siteMenu");
+      if (menu) menu.classList.remove("open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      billSheet.querySelector("[data-close]").focus();
+    } else if (billOpener) billOpener.focus();
+  }
+  document.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.open === "billing") { setChat(false); setBilling(true, b); }
+      else setChat(true);
+    });
   });
-  if (billBtn) billBtn.addEventListener("click", function () { show(billSheet, billBtn); });
-  var homeBtn = document.getElementById("dockHome");
-  if (homeBtn) homeBtn.addEventListener("click", function () {
-    hide();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  if (bubble) bubble.addEventListener("click", function () { setChat(chat.hidden); });
+  if (billSheet) billSheet.querySelector("[data-close]").addEventListener("click", function () { setBilling(false); });
+  if (chat) chat.querySelector("[data-close]").addEventListener("click", function () { setChat(false); bubble.focus(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (billSheet && !billSheet.hidden) setBilling(false);
+    else if (chat && !chat.hidden) { setChat(false); bubble.focus(); }
   });
-  document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", hide); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
 })();
 
 // 7. Cookie choice (Only essential / Accept all). The choice itself is the one essential item stored.
